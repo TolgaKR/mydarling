@@ -1,0 +1,899 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bitanem İçin 🌹</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            overflow-x: hidden;
+            background: linear-gradient(-45deg, #ee7752, #e73c7e, #23a6d5, #23d5ab);
+            background-size: 400% 400%;
+            animation: gradientShift 15s ease infinite;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        @keyframes gradientShift {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        .container {
+            text-align: center;
+            padding: 20px;
+            max-width: 800px;
+            width: 100%;
+        }
+
+        .title {
+            color: white;
+            font-size: 3em;
+            margin-bottom: 20px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+            animation: fadeInDown 1s ease-in;
+        }
+
+        .flower-container {
+            position: relative;
+            width: 300px;
+            height: 400px;
+            margin: 0 auto 30px;
+            cursor: pointer;
+            transition: transform 0.3s ease;
+        }
+
+        .flower-container:hover {
+            transform: scale(1.08) rotate(2deg);
+            filter: drop-shadow(0 0 20px rgba(255, 105, 180, 0.6));
+        }
+
+        .flower-container.clicked {
+            animation: flowerExcitement 0.5s ease-out;
+        }
+
+        @keyframes flowerExcitement {
+            0% { transform: scale(1); }
+            25% { transform: scale(1.15) rotate(-5deg); }
+            50% { transform: scale(1.1) rotate(5deg); }
+            75% { transform: scale(1.15) rotate(-5deg); }
+            100% { transform: scale(1); }
+        }
+
+        .stem {
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 10px;
+            height: 200px;
+            background: linear-gradient(to right, #1a3d0c, #2d5016, #4a7c2f, #2d5016, #1a3d0c);
+            border-radius: 5px;
+            animation: growStem 2s ease-out;
+            box-shadow: 2px 2px 5px rgba(0,0,0,0.3);
+        }
+
+        .leaf {
+            position: absolute;
+            width: 60px;
+            height: 30px;
+            background: linear-gradient(135deg, #3a6d24, #4a7c2f, #5a9c3f);
+            border-radius: 0 50% 50% 0;
+            animation: growLeaf 1.5s ease-out, leafSway 3s ease-in-out infinite;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.2);
+        }
+
+        .leaf.left {
+            left: -30px;
+            top: 120px;
+            transform: rotate(-30deg);
+        }
+
+        .leaf.right {
+            right: -30px;
+            top: 160px;
+            transform: rotate(30deg) scaleX(-1);
+            animation-delay: 0.5s;
+        }
+
+        @keyframes leafSway {
+            0%, 100% {
+                transform: rotate(-30deg);
+            }
+            50% {
+                transform: rotate(-25deg);
+            }
+        }
+
+        .flower-head {
+            position: absolute;
+            top: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 200px;
+            height: 200px;
+            animation: bloom 3s ease-out;
+        }
+
+        .petal {
+            position: absolute;
+            width: 70px;
+            height: 90px;
+            background: linear-gradient(135deg, #ff6b9d 0%, #c2185b 50%, #ff1744 100%);
+            border-radius: 50% 50% 50% 0;
+            top: 50%;
+            left: 50%;
+            transform-origin: 0 100%;
+            box-shadow: 0 4px 12px rgba(255, 23, 68, 0.4), inset -5px -5px 20px rgba(0,0,0,0.1);
+            animation: petalGlow 3s ease-in-out infinite;
+        }
+
+        .petal:nth-child(1) { transform: translate(-35px, -45px) rotate(0deg); animation-delay: 0s; }
+        .petal:nth-child(2) { transform: translate(-35px, -45px) rotate(45deg); animation-delay: 0.2s; }
+        .petal:nth-child(3) { transform: translate(-35px, -45px) rotate(90deg); animation-delay: 0.4s; }
+        .petal:nth-child(4) { transform: translate(-35px, -45px) rotate(135deg); animation-delay: 0.6s; }
+        .petal:nth-child(5) { transform: translate(-35px, -45px) rotate(180deg); animation-delay: 0.8s; }
+        .petal:nth-child(6) { transform: translate(-35px, -45px) rotate(225deg); animation-delay: 1s; }
+        .petal:nth-child(7) { transform: translate(-35px, -45px) rotate(270deg); animation-delay: 1.2s; }
+        .petal:nth-child(8) { transform: translate(-35px, -45px) rotate(315deg); animation-delay: 1.4s; }
+
+        .center {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 95px;
+            height: 95px;
+            background: radial-gradient(circle, #ffd700, #ffaa00);
+            border-radius: 50%;
+            box-shadow: 0 0 25px rgba(255, 215, 0, 0.7);
+            animation: pulse 2s ease-in-out infinite;
+            overflow: hidden;
+            border: 4px solid #fff;
+            cursor: pointer;
+            z-index: 10;
+        }
+
+        .center img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 50%;
+            animation: photoFadeIn 1s ease-out;
+        }
+
+        @keyframes photoFadeIn {
+            from {
+                opacity: 0;
+                transform: scale(0.8) rotate(-10deg);
+            }
+            to {
+                opacity: 1;
+                transform: scale(1) rotate(0deg);
+            }
+        }
+
+        .photo-upload {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 20px;
+            padding: 30px;
+            margin: 20px auto;
+            max-width: 500px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+            animation: popIn 0.5s ease-out;
+        }
+
+        .photo-upload h3 {
+            color: #e73c7e;
+            margin-bottom: 15px;
+            font-size: 1.5em;
+        }
+
+        .photo-upload p {
+            color: #555;
+            margin-bottom: 20px;
+            line-height: 1.6;
+        }
+
+        .upload-btn {
+            display: inline-block;
+            padding: 12px 30px;
+            background: linear-gradient(135deg, #e73c7e, #ee7752);
+            color: white;
+            border: none;
+            border-radius: 50px;
+            font-size: 1.1em;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(231, 60, 126, 0.4);
+            margin: 5px;
+        }
+
+        .upload-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(231, 60, 126, 0.6);
+        }
+
+        .skip-btn {
+            background: #999;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        .skip-btn:hover {
+            background: #777;
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.3);
+        }
+
+        input[type="file"] {
+            display: none;
+        }
+
+        .sparkle {
+            position: fixed;
+            width: 10px;
+            height: 10px;
+            background: white;
+            border-radius: 50%;
+            animation: sparkleFloat 4s ease-in-out infinite;
+            opacity: 0;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        @keyframes sparkleFloat {
+            0% {
+                opacity: 0;
+                transform: translateY(0) scale(0);
+            }
+            25% {
+                opacity: 1;
+            }
+            50% {
+                opacity: 0.8;
+                transform: translateY(-100vh) scale(1);
+            }
+            100% {
+                opacity: 0;
+                transform: translateY(-100vh) scale(0);
+            }
+        }
+
+        .hearts {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+        }
+
+        .heart {
+            position: absolute;
+            width: 20px;
+            height: 20px;
+            background: #ff1744;
+            transform: rotate(45deg);
+            animation: floatHeart 3s ease-in infinite;
+            opacity: 0;
+        }
+
+        .heart:before,
+        .heart:after {
+            content: '';
+            position: absolute;
+            width: 20px;
+            height: 20px;
+            background: #ff1744;
+            border-radius: 50%;
+        }
+
+        .heart:before {
+            top: -10px;
+            left: 0;
+        }
+
+        .heart:after {
+            left: 10px;
+            top: 0;
+        }
+
+        .surprise-box {
+            background: white;
+            border-radius: 20px;
+            padding: 30px;
+            margin: 20px 0;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+            display: none;
+            animation: popIn 0.5s ease-out;
+        }
+
+        .surprise-box.active {
+            display: block;
+        }
+
+        .surprise-box h2 {
+            color: #764ba2;
+            margin-bottom: 15px;
+            font-size: 2em;
+        }
+
+        .surprise-box p {
+            color: #333;
+            font-size: 1.2em;
+            line-height: 1.6;
+            margin: 10px 0;
+        }
+
+        .question-option {
+            display: inline-block;
+            margin: 10px;
+            padding: 15px 30px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            border-radius: 50px;
+            font-size: 1.1em;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+        }
+
+        .question-option:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(0,0,0,0.3);
+        }
+
+        .next-btn {
+            margin-top: 20px;
+            padding: 15px 40px;
+            background: #ff1744;
+            color: white;
+            border: none;
+            border-radius: 50px;
+            font-size: 1.2em;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(255, 23, 68, 0.4);
+        }
+
+        .next-btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 6px 20px rgba(255, 23, 68, 0.6);
+        }
+
+        .emoji {
+            font-size: 3em;
+            margin: 10px;
+            display: inline-block;
+            animation: bounce 1s ease infinite;
+        }
+
+        @keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes growStem {
+            from {
+                height: 0;
+            }
+            to {
+                height: 200px;
+            }
+        }
+
+        @keyframes growLeaf {
+            from {
+                transform: scale(0);
+            }
+            to {
+                transform: scale(1);
+            }
+        }
+
+        @keyframes bloom {
+            0% {
+                transform: translateX(-50%) scale(0);
+                opacity: 0;
+            }
+            50% {
+                opacity: 0.5;
+            }
+            100% {
+                transform: translateX(-50%) scale(1);
+                opacity: 1;
+            }
+        }
+
+        @keyframes petalGlow {
+            0%, 100% {
+                filter: brightness(1) saturate(1);
+                transform: scale(1);
+            }
+            50% {
+                filter: brightness(1.3) saturate(1.2);
+                transform: scale(1.02);
+            }
+        }
+
+        @keyframes pulse {
+            0%, 100% {
+                transform: translate(-50%, -50%) scale(1);
+            }
+            50% {
+                transform: translate(-50%, -50%) scale(1.1);
+            }
+        }
+
+        @keyframes floatHeart {
+            0% {
+                opacity: 0;
+                transform: translateY(0) rotate(45deg);
+            }
+            50% {
+                opacity: 1;
+            }
+            100% {
+                opacity: 0;
+                transform: translateY(-200px) rotate(45deg);
+            }
+        }
+
+        @keyframes popIn {
+            from {
+                transform: scale(0);
+                opacity: 0;
+            }
+            to {
+                transform: scale(1);
+                opacity: 1;
+            }
+        }
+
+        @keyframes bounce {
+            0%, 100% {
+                transform: translateY(0);
+            }
+            50% {
+                transform: translateY(-10px);
+            }
+        }
+
+        .answer-feedback {
+            margin-top: 15px;
+            padding: 15px;
+            border-radius: 10px;
+            font-size: 1.1em;
+            font-weight: bold;
+            display: none;
+        }
+
+        .answer-feedback.show {
+            display: block;
+            animation: popIn 0.5s ease-out;
+        }
+
+        .answer-feedback.correct {
+            background: #d4edda;
+            color: #155724;
+        }
+
+        .answer-feedback.funny {
+            background: #fff3cd;
+            color: #856404;
+        }
+
+        @media (max-width: 768px) {
+            .title {
+                font-size: 2em;
+            }
+            .flower-container {
+                width: 200px;
+                height: 300px;
+            }
+            .flower-head {
+                width: 150px;
+                height: 150px;
+            }
+            .petal {
+                width: 50px;
+                height: 70px;
+            }
+            .petal:nth-child(1) { transform: translate(-25px, -35px) rotate(0deg); }
+            .petal:nth-child(2) { transform: translate(-25px, -35px) rotate(45deg); }
+            .petal:nth-child(3) { transform: translate(-25px, -35px) rotate(90deg); }
+            .petal:nth-child(4) { transform: translate(-25px, -35px) rotate(135deg); }
+            .petal:nth-child(5) { transform: translate(-25px, -35px) rotate(180deg); }
+            .petal:nth-child(6) { transform: translate(-25px, -35px) rotate(225deg); }
+            .petal:nth-child(7) { transform: translate(-25px, -35px) rotate(270deg); }
+            .petal:nth-child(8) { transform: translate(-25px, -35px) rotate(315deg); }
+            .center {
+                width: 75px;
+                height: 75px;
+            }
+            .surprise-box h2 {
+                font-size: 1.5em;
+            }
+            .surprise-box p {
+                font-size: 1em;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1 class="title"> Bitanemmmee </h1>
+        
+        <div class="flower-container" id="flowerContainer">
+            <div class="flower-head">
+                <div class="petal"></div>
+                <div class="petal"></div>
+                <div class="petal"></div>
+                <div class="petal"></div>
+                <div class="petal"></div>
+                <div class="petal"></div>
+                <div class="petal"></div>
+                <div class="petal"></div>
+                <div class="center" id="flowerCenter">
+                    <input type="file" id="photoInput" accept="image/*">
+                </div>
+            </div>
+            <div class="stem">
+                <div class="leaf left"></div>
+                <div class="leaf right"></div>
+            </div>
+            <div class="hearts" id="hearts"></div>
+        </div>
+
+        <div id="surpriseContainer"></div>
+    </div>
+
+    <script>
+        // Global error handler - prevent undefined function errors from breaking the page
+        window.addEventListener('error', function(e) {
+            // Ignore errors from external scripts/extensions
+            if (e.message && e.message.includes('solveSimpleChallenge')) {
+                e.preventDefault();
+                return true;
+            }
+        }, true);
+
+        // Prevent onload errors from breaking the page
+        if (typeof solveSimpleChallenge === 'undefined') {
+            window.solveSimpleChallenge = function() {
+                // Dummy function to prevent errors
+                return true;
+            };
+        }
+
+        const surprises = [
+            {
+                type: 'photo',
+                title: 'Bir Sihir Yaptımmm! ✨',
+                content: 'Bak çiçeğin kalbine ne koydum bitanemmm... İkimiz! ❤️ Şu fotoğrafımıza bakk, ne kadar da mutlu görünüyoruzz! (İstersen başka bir fotoğraf da yükleyebilirsin canımm 😽)',
+                hasUpload: true
+            },
+            {
+                type: 'intro',
+                title: 'Merhaba Bitanemmm! 💕',
+                content: 'Sana özel bir şey hazırladımmm... Bu çiçek kadar güzel bir yolculuğa hazır mısın bitanemmm? Her adımda sana dair düşüncelerimi, hislerimi ve küçük sırlarımı paylaşacağımmm 💕',
+                hasButton: true
+            },
+            {
+                type: 'question',
+                title: 'İlk Soru! 🤔',
+                question: 'Beni ilk gördüğünde ne düşünmüştün?',
+                options: [
+                    { text: 'Bu adam kim ya? 😅', feedback: 'Hehehee aynen öyle bakıyordun bitanemm! Sonra sonra gönlünü kazandım ama değil mi? İlk başta meraklı meraklı baktın, sonra hop aşık oldun benimm 🥰', isFunny: true },
+                    { text: 'Çok tatlı! 🥰', feedback: 'Ohh bitanemmmm! Sen çook daha tatlısın benim canımmm! O an beni gördüğündeki o sevimli gülümsemen hep aklımda kalacak 💕', isCorrect: true },
+                    { text: 'İlginç biri 🤨', feedback: 'İlginç mi dediiiin? Hani böyle komik mi gizemli mi bilemediin mi bitanemm? İkisi de olabilirim hehehee miyaavvv 😺💕', isFunny: true }
+                ]
+            },
+            {
+                type: 'surprise',
+                title: 'Sana Bir Sır Vereyimm! 🙈',
+                content: 'İlk günden beri seninle konuşmadan önce aynanın karşısında prova yapıyorum bitanemm. "Selam" bile demek için prova yapıyorum! Ama yanına gelince heyecandan unutup şapur şupur saçma sapan şeyler söylüyorumm... Çok utangacımm 💫',
+                emoji: '🪞',
+                hasButton: true
+            },
+            {
+                type: 'question',
+                title: 'Derin Bir Soru! 💭',
+                question: 'Sence aramızdaki en özel an hangisiydi?',
+                options: [
+                    { text: 'İlk öpüşmemiz 😘', feedback: 'Offf bitanemm! O anı ben de hiç unutmam! Kalbim öyle hızlı atıyordu ki çıkacak sandımmm! Şimdi tekrar hızlandı düşününce 💓', isCorrect: true },
+                    { text: 'İlk "seni seviyorum"umuz 💝', feedback: 'O kelimeler dilimden döküldüğünde senin gözlerindeki o ışıltıyı gördümm bitanemm! O an hayatımın en güzel anıydı 😍💕', isCorrect: true },
+                    { text: 'Her an özel! 💫', feedback: 'İşte bu yüzden seni seviyorummm bitanemmm! Seninle geçirdiğim her saniye bir hazinee... Çok mutluyummm yanında 🥰', isCorrect: true }
+                ]
+            },
+            {
+                type: 'surprise',
+                title: 'İtiraf Zamanıı! 😳',
+                content: 'Bazen sana mesaj atmadan önce 10 kere yazıp siliyorumm bitanemm. "Bu çok mu basit?", "Bu çok mu abartılı?", "Şaka mı yapsam, romantik mi olsam?" diye düşünürken yarım saat geçiyorr! En sonunda "Nasılsın bitanemmm?" yazıp gönderiyorum miyaavvv 💌😽',
+                emoji: '✍️',
+                hasButton: true
+            },
+            {
+                type: 'question',
+                title: 'Komik Soru! 🤪',
+                question: 'En çok hangi esprim seni güldürüyor?',
+                options: [
+                    { text: 'Hepsi berbat! 🙄', feedback: 'Heyyy bitanemmm! Ama yine de gülüyorsun itiraf ett! Zaten esprim kötü olduğu için komik değil mii? Tatlı hataları var biliyo musun? 😂', isFunny: true },
+                    { text: 'Anlık olanlar 😄', feedback: 'Hehehee biliyordummm! Ben anlık komedi yapıyorum! Doğaçlama hareketler yapıyorumm! Bazen çok iyi oluyorumm değil mii bitanemmm? 💕', isCorrect: true },
+                    { text: 'Hiçbiri ama senin halin komik 😅', feedback: 'Heeeey bitanemmm! Ama beni gülmeye çalıştığım için mi seviyorsun beni? Her halimle seviyorsun değil mi? 💕', isFunny: true }
+                ]
+            },
+            {
+                type: 'surprise',
+                title: 'Gizli Dosya Açıldıı! 📂',
+                content: 'Telefonumda "Bitanemmm" diye bir klasör varrr. İçinde senin komik fotoğrafların, attığın tatlı mesajlarının ekran görüntüleri ve birlikte çektiğimiz tüm fotoğraflarımız varr. Ara sıra açıp bakıyorum ve gülümsüyorummm 📱💕',
+                emoji: '📸',
+                hasButton: true
+            },
+            {
+                type: 'question',
+                title: 'Önemli Soru! 🎭',
+                question: 'En çok ne zaman mutlu oluyorsun benimle?',
+                options: [
+                    { text: 'Saçma sapan konuştuğumuzda 🗣️', feedback: 'Ben deee bitanemmm! O anlarda kendimiz oluyoruzz. Hiçbir şey düşünmeden, sadece eğleniyoruz! Çok eğlenceli oluyoruz 💕', isCorrect: true },
+                    { text: 'Sarıldığımızda 🤗', feedback: 'Sarıldığımızda dünya duruyor sanki bitanemmm... Seninle kucaklaşmak benim için en huzurlu annn. Saatlerce öyle kalabilirimm 💑', isCorrect: true },
+                    { text: 'Sırf yanında olduğumda 💝', feedback: 'Sen beni çok iyi anlıyorsun bitanemmm! Yan yana oturup hiçbir şey yapmadan bile mutlu oluyoruzz. Öyle sessizce yanındayımmm 🥰', isCorrect: true }
+                ]
+            },
+            {
+                type: 'surprise',
+                title: 'Romantik İtirafff! 💘',
+                content: 'Telefonumun ekran kilidini açtığımda ilk baktığım şey senin son mesajın bitanemmm. Bazen mesaj yoksa bile konuşmalarımıza geri dönüp okuyorum ve gülümsüyorummm... Seninle konuşmak benim için en güzel anlardan biri 💬💕',
+                emoji: '🎶',
+                hasButton: true
+            },
+            {
+                type: 'question',
+                title: 'Dürüst Oll! 😏',
+                question: 'Benim en sinir bozucu özelliğim ne?',
+                options: [
+                    { text: 'Çok anlık espri yapman 🙄', feedback: 'Hehehee biliyorumm bitanemmm! Ama durduramıyorum ki kendimii! Aklıma gelince hemen söylemem lazımm! Affet benii 💕', isFunny: true },
+                    { text: 'Bazen dikkatsiz olman 🤦', feedback: 'Haklısın bitanemmm... Bazen kafam başka yerde oluyorr. Ama seni düşünüyorumdur o sıradaa! Bu iyi bir mazeret mii? 💕', isFunny: true },
+                    { text: 'Hiçbir şey! 😍', feedback: 'Ohhh bitanemmm! Çok tatlısınn benim canımmsın! Her halimle seviyorsun beni 💕', isCorrect: true }
+                ]
+            },
+            {
+                type: 'surprise',
+                title: 'Gece İtirafıı! 🌙',
+                content: 'Gece uyumadan önce her zaman seninle olan en güzel anımızı düşünürümm bitanemmm. Bazen o kadar mutlu oluyorum ki uyuyamıyorumm! Sonra sana mesaj atmak istiyorum ama "uyuyor olabilir bitanemm" diye düşünüp duruyorumm. Sonunda yine atıyorumm 💬💕',
+                emoji: '🌃',
+                hasButton: true
+            },
+            {
+                type: 'question',
+                title: 'Gelecek Planlarıı! 🔮',
+                question: 'Benimle en çok neyi yapmak istersin?',
+                options: [
+                    { text: 'Seyahat etmek 🗺️', feedback: 'Evettt bitanemmm! Seninle dünyanın her yerini gezmek istiyorumm! Her yeni yerde yeni anılar biriktireceğizz! Keşfedeceğiz her yerii ✈️💕', isCorrect: true },
+                    { text: 'Birlikte yaşamak 🏠', feedback: 'Bu benim de hayalimm bitanemmm! Sabah sana kahve yapacağımm (çok kötü olsa bile içeceksin hehee), akşam beraber yemek yapacağızz... Yuva kuracağızz 💕', isCorrect: true },
+                    { text: 'Her gün böyle devam etmek ❤️', feedback: 'Her günümüz daha da güzelleşiyor seninlee bitanemmm... Ve bundan daha iyisi yokk! Sonsuza kadar böyle olalımm 🥰💕', isCorrect: true }
+                ]
+            },
+            {
+                type: 'question',
+                title: 'Son Tahminn! 🎯',
+                question: 'Sence sana kaç kere "seni seviyorum" demişimdir?',
+                options: [
+                    { text: 'Sayamam ki! 💕', feedback: 'DOĞRU CEVAPP bitanemmm! Çünkü her gün defalarca söylüyorumm! Bazen sözsüz, sadece bakışlarımla da söylüyorumm. Ve hiç bıkmayacağımmm! 💕', isCorrect: true },
+                    { text: '1000 kere 💯', feedback: 'Çoook az söylediin bitanemmm! Belki bir günde bu kadar söylüyorumdurr! Hem de her söyleyişimde daha da çok hissediyorumm ❤️', isFunny: true },
+                    { text: 'Sonsuz kere! ♾️', feedback: 'İŞTE BUU bitanemmm! Sen beni anlıyorsun! Sonsuz defa söyledimm, sonsuz defa daha söyleyeceğimm! 💕', isCorrect: true }
+                ]
+            },
+            {
+                type: 'surprise',
+                title: 'Büyük Sırrr! 🤫',
+                content: 'Arkadaşlarım artık "yine Sadiye\'den bahsedecek" diye tahmin ediyorr konuşmaya başlamadan öncee. Çünkü her konuyu sana bağlıyorumm bitanemmm! "Bu filmi Sadiye çok severr", "Sadiye böyle derdii", "Sadiye\'ye de sorsam acabaa?"... Evet, sana bağımlıyımmm! 💖',
+                emoji: '🗨️',
+                hasButton: true
+            },
+            {
+                type: 'finale',
+                title: 'VE FİNALL! 🎉',
+                content: 'Bitanemmm... Sen benim en güzel tesadüfümsün, en tatlı sürprizimm, en değerli hazinemm. Her gün seninle olmaktan, seni dinlemekten, seni güldürmekten, seninle hayal kurmaktan çok mutluyumm bitanemmm. Yanında olmak istiyorumm her annn. Bu küçük sürpriz senin için özel hazırlandıı çünkü sen benim için çook özelsin! 💖',
+                content2: 'Seni çok ama çooook seviyorumm Bitanemmmm! 🌹',
+                content3: 'Her şeyin en güzelini hak ediyorsun bitanemmm... Ve ben sana bunları vermeye çalışacağımmm! Sevgiyle doluyumm 💝',
+                emoji: '💑',
+                signature: '- Seni sonsuza kadar çook çook seven, her gün daha çok aşık olan, sana bağlı kalan, sabah akşam seni düşünen, yanında olmak için can atan bitanennndenn 💕 (Tolga)'
+            }
+        ];
+
+        let currentStep = 0;
+        let photoUploaded = false;
+        const container = document.getElementById('surpriseContainer');
+        const flowerContainer = document.getElementById('flowerContainer');
+        const heartsContainer = document.getElementById('hearts');
+        const photoInput = document.getElementById('photoInput');
+        const flowerCenter = document.getElementById('flowerCenter');
+
+        // Try to load default photo
+        function loadDefaultPhoto() {
+            const img = document.createElement('img');
+            img.src = 'couple.jpg';
+            img.onerror = function() {
+                // Photo not found, that's okay
+                this.remove();
+            };
+            img.onload = function() {
+                // Photo loaded successfully
+                flowerCenter.appendChild(img);
+                photoUploaded = true;
+            };
+        }
+
+        // Load default photo on page load
+        loadDefaultPhoto();
+
+        // Create floating hearts
+        function createHeart() {
+            const heart = document.createElement('div');
+            heart.className = 'heart';
+            heart.style.left = Math.random() * 100 + '%';
+            heart.style.animationDelay = Math.random() * 2 + 's';
+            heartsContainer.appendChild(heart);
+            setTimeout(() => heart.remove(), 3000);
+        }
+
+        setInterval(createHeart, 500);
+
+        // Create sparkles
+        function createSparkle() {
+            const sparkle = document.createElement('div');
+            sparkle.className = 'sparkle';
+            sparkle.style.left = Math.random() * 100 + 'vw';
+            sparkle.style.animationDelay = Math.random() * 2 + 's';
+            sparkle.style.animationDuration = (3 + Math.random() * 2) + 's';
+            document.body.appendChild(sparkle);
+            setTimeout(() => sparkle.remove(), 4000);
+        }
+
+        setInterval(createSparkle, 300);
+
+        // Photo upload handler
+        photoInput.addEventListener('change', function(e) {
+            const file = e.target.files[0];
+            if (file) {
+                const reader = new FileReader();
+                reader.onload = function(event) {
+                    const img = document.createElement('img');
+                    img.src = event.target.result;
+                    flowerCenter.appendChild(img);
+                    photoUploaded = true;
+                };
+                reader.readAsDataURL(file);
+            }
+        });
+
+        // Flower click handler
+        flowerContainer.addEventListener('click', () => {
+            // Add excitement animation
+            flowerContainer.classList.add('clicked');
+            setTimeout(() => flowerContainer.classList.remove('clicked'), 500);
+            
+            if (currentStep === 0) {
+                showSurprise(currentStep);
+            }
+        });
+
+        function showSurprise(index) {
+            if (index >= surprises.length) return;
+
+            const surprise = surprises[index];
+            let html = '';
+
+            if (surprise.type === 'photo') {
+                html = `
+                    <div class="photo-upload">
+                        <h3>${surprise.title}</h3>
+                        <p>${surprise.content}</p>
+                        <p style="color: #999; font-size: 0.9em; margin-bottom: 20px;">
+                            (İsteğe bağlı - Atlayabilirsin! ❤️)
+                        </p>
+                        <button class="upload-btn" onclick="document.getElementById('photoInput').click()">
+                            📷 Fotoğraf Yükle
+                        </button>
+                        <button class="upload-btn skip-btn" onclick="nextSurprise()">
+                            Atla ⏭️
+                        </button>
+                    </div>
+                `;
+            } else if (surprise.type === 'question') {
+                html = `
+                    <div class="surprise-box active">
+                        <h2>${surprise.title}</h2>
+                        <p><strong>${surprise.question}</strong></p>
+                        <div class="options">
+                            ${surprise.options.map((opt, i) => 
+                                `<button class="question-option" onclick="handleAnswer(${index}, ${i})">${opt.text}</button>`
+                            ).join('')}
+                        </div>
+                        <div id="feedback-${index}" class="answer-feedback"></div>
+                    </div>
+                `;
+            } else if (surprise.type === 'finale') {
+                html = `
+                    <div class="surprise-box active">
+                        <h2>${surprise.title}</h2>
+                        ${surprise.emoji ? `<div class="emoji">${surprise.emoji}</div>` : ''}
+                        <p>${surprise.content}</p>
+                        <p style="font-size: 1.5em; color: #ff1744; font-weight: bold; margin-top: 20px;">${surprise.content2}</p>
+                        ${surprise.content3 ? `<p style="font-size: 1.2em; color: #e73c7e; margin-top: 15px;">${surprise.content3}</p>` : ''}
+                        <p style="font-style: italic; margin-top: 20px; color: #23a6d5; font-weight: bold;">${surprise.signature}</p>
+                        <div class="emoji">💕🌹💖🌺💝🌸✨</div>
+                    </div>
+                `;
+            } else {
+                html = `
+                    <div class="surprise-box active">
+                        <h2>${surprise.title}</h2>
+                        ${surprise.emoji ? `<div class="emoji">${surprise.emoji}</div>` : ''}
+                        <p>${surprise.content}</p>
+                        ${surprise.hasButton ? '<button class="next-btn" onclick="nextSurprise()">Devam Et! 💕</button>' : ''}
+                    </div>
+                `;
+            }
+
+            container.innerHTML = html;
+        }
+
+        // Auto-advance when photo is uploaded
+        photoInput.addEventListener('change', function() {
+            setTimeout(() => {
+                if (photoUploaded) {
+                    nextSurprise();
+                }
+            }, 500);
+        });
+
+        function handleAnswer(surpriseIndex, optionIndex) {
+            const surprise = surprises[surpriseIndex];
+            const option = surprise.options[optionIndex];
+            const feedback = document.getElementById(`feedback-${surpriseIndex}`);
+            
+            feedback.textContent = option.feedback;
+            feedback.className = 'answer-feedback show ' + (option.isCorrect ? 'correct' : 'funny');
+            
+            // Disable all buttons after answer
+            const buttons = document.querySelectorAll('.question-option');
+            buttons.forEach(btn => btn.disabled = true);
+
+            // Add next button
+            setTimeout(() => {
+                feedback.insertAdjacentHTML('afterend', '<button class="next-btn" onclick="nextSurprise()">Devam Et! 💕</button>');
+            }, 1000);
+        }
+
+        function nextSurprise() {
+            currentStep++;
+            showSurprise(currentStep);
+        }
+
+        // Start with a hint
+        setTimeout(() => {
+            if (currentStep === 0) {
+                flowerContainer.style.animation = 'bounce 1s ease infinite';
+            }
+        }, 3000);
+    </script>
+</body>
+</html>
